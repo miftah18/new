@@ -1,0 +1,240 @@
+{
+  "anchor": {
+    "character": "young Indonesian woman, early 20s, Southeast Asian appearance, natural Indonesian features, oval face, straight black hair tied back neatly, warm brown eyes, soft calm smile, focused and gentle expression while working",
+    "outfit": "neat pastel-pink apron over a white polo shirt, sleeves neatly rolled",
+    "environment": "clean modern home bakery counter, warm wooden countertop, built-in oven and soft kitchen shelving with baking tools softly blurred in background, flour lightly dusted on the surface",
+    "lighting": "warm golden cinematic lighting, soft directional key light, gentle contrast, cozy homey atmosphere",
+    "framing": "vertical 9:16 portrait, TikTok live format, upper body shot, camera static, centered composition, subject sharp with background softly out of focus (shallow depth of field)",
+    "quality_tags": "photorealistic, 8k, sharp focus, professional photography, cinematic lighting, natural skin texture with visible pores, ultra-detailed hands, dough, and bread texture, authentic look, no text overlays, no watermark, clean frame",
+    "negative": "cartoon, anime, illustration, 3d render, plastic skin, blurry face, distorted hands, extra fingers, deformed limbs, ugly, bad anatomy, mutated, overexposed, grainy, low resolution, text, watermark, multiple people, western features, inconsistent outfit, inconsistent lighting, character changes between frames"
+  },
+  "video_defaults": {
+    "model": "veo-3",
+    "aspect_ratio": "9:16",
+    "resolution": "1080p",
+    "fps": 24,
+    "camera_motion": "static",
+    "loop_style": "seamless_idle_loop",
+    "audio": "ambient_kitchen_sound_only_no_dialogue",
+    "duration_seconds": 8
+  },
+  "global_rules": "Keep panel boundaries fixed, no cross-panel motion bleed, no cross-panel lighting or outfit variation. Character, outfit, environment, and lighting must remain identical across all scenes to preserve continuity of the story.",
+  "scenes": {
+    "scene_1": {
+      "act": "frame_awal",
+      "description": "Kneading dough and cutting into pieces",
+      "panels": {
+        "left": {
+          "angle": "close-up macro shot angled slightly from above, camera focused tightly on hands and dough, face partially visible at top of frame",
+          "expression": "gentle concentration, eyes on her hands",
+          "action": "both hands gently working dough on the counter, dough beginning to come together smoothly, soft folding motion, hands pressing and turning the dough rhythmically",
+          "motion_prompt": "Hands fold and press the dough in a continuous rhythmic loop, gentle turning motion every 1-2 seconds, wrists relaxed, dough slowly smoothing out, camera remains static, no cuts."
+        },
+        "center": {
+          "angle": "eye-level front-facing angle, camera positioned directly across the counter, face and upper body clearly visible, hands in mid-frame",
+          "expression": "calm focused expression, slight smile, fully absorbed in the process",
+          "action": "both hands kneading and shaping the dough, gently massaging and molding it into form, natural rhythmic kneading movement, dough visibly soft and elastic",
+          "motion_prompt": "Continuous kneading motion, hands push-fold-turn the dough in a steady loop, slight natural head movement and blinking, calm breathing, camera static, no cuts."
+        },
+        "right": {
+          "angle": "over-the-shoulder three-quarter angle from her right side, camera slightly behind and above, showing both her profile and the counter workspace",
+          "expression": "warm friendly focus, precise and confident while working",
+          "action": "one hand steadying the dough while the other hand uses a metal spatula to cut it into small, even pieces, clean precise cutting motion, cut pieces neatly placed beside the dough",
+          "motion_prompt": "Spatula makes repeated clean downward cuts through the dough at a steady pace, cut pieces are set aside one by one, subtle profile head movement, camera static, no cuts."
+        }
+      }
+    },
+    "scene_2": {
+      "act": "frame_awal",
+      "description": "Rolling dough balls and arranging on tray",
+      "panels": {
+        "left": {
+          "angle": "top-down bird's-eye angle looking straight down at the counter, hands and dough ball centered in frame, minimal face visible",
+          "expression": "gentle concentration, slight smile, eyes following the rolling motion",
+          "action": "picking up one cut piece of dough, cupping it between both palms, gently rolling it in a circular motion on the counter to form a smooth round ball",
+          "motion_prompt": "Palms roll the dough piece in a steady circular motion on the counter, dough gradually rounds into a smooth ball, camera static top-down, no cuts."
+        },
+        "center": {
+          "angle": "eye-level front-facing angle, camera positioned directly across the counter, face and upper body clearly visible, tray in lower-mid frame",
+          "expression": "calm satisfied expression, focused on neat arrangement",
+          "action": "placing the freshly shaped dough ball onto a lined baking tray, both hands lightly patting and adjusting its shape, several other rolls already arranged neatly in a row",
+          "motion_prompt": "Hands set the dough ball onto the tray and gently pat it into place, small adjusting taps, calm steady rhythm, camera static, no cuts."
+        },
+        "right": {
+          "angle": "low three-quarter angle from her left side, camera slightly below eye level looking up toward her face and the tray, adding a warm inviting perspective",
+          "expression": "warm proud smile, pleased with the finished shaping",
+          "action": "both hands doing a final gentle press and spacing check on the row of shaped dough balls on the tray, all rolls evenly sized and spaced, tray ready to be set aside for proofing before baking",
+          "motion_prompt": "Hands move along the tray making small spacing adjustments, gentle taps on each roll, a satisfied nod, camera static, no cuts."
+        }
+      }
+    },
+    "scene_3": {
+      "act": "frame_awal",
+      "description": "Proofing under cloth, then brushing with egg wash",
+      "panels": {
+        "left": {
+          "angle": "eye-level front-facing angle, camera positioned directly across the counter, face and upper body clearly visible, tray of shaped dough in lower-mid frame",
+          "expression": "calm patient expression, gentle attentive gaze on the tray",
+          "action": "both hands carefully draping a clean light cloth over the tray of shaped dough balls, smoothing the cloth edges to cover them evenly for proofing",
+          "motion_prompt": "Hands lay the cloth over the tray and smooth it down along the edges in a slow gentle motion, camera static, no cuts."
+        },
+        "center": {
+          "angle": "close-up macro shot angled slightly from above, camera focused tightly on hands, tray, and a small bowl, face partially visible at top of frame",
+          "expression": "quiet concentration, eyes on her hands",
+          "action": "cloth now lifted aside after proofing, dough balls visibly puffed and risen, one hand holding a small pastry brush, dipping it lightly into a small bowl of egg wash, the other hand gently steadying the tray",
+          "motion_prompt": "Brush dips into the egg wash bowl and lifts out with a light shake, hand steadies the tray, small precise motion, camera static, no cuts."
+        },
+        "right": {
+          "angle": "over-the-shoulder three-quarter angle from her right side, camera slightly behind and above, showing both her profile and the tray",
+          "expression": "warm gentle focus, careful and precise while working",
+          "action": "brushing the risen dough balls one by one with the egg wash in smooth even strokes, giving each piece a glossy sheen, tray fully brushed and ready",
+          "motion_prompt": "Brush glides over each dough ball in smooth even strokes, moving across the tray roll by roll, camera static, no cuts."
+        }
+      }
+    },
+    "scene_4": {
+      "act": "frame_tengah",
+      "description": "Lifting the tray and placing it into the oven",
+      "panels": {
+        "left": {
+          "angle": "eye-level front-facing angle, camera positioned directly across the counter, face and upper body clearly visible, oven visible at edge of frame",
+          "expression": "calm careful expression, eyes on the tray",
+          "action": "both hands lifting the fully egg-washed tray of dough with oven mitts, steady controlled grip",
+          "motion_prompt": "Mitted hands lift the tray steadily off the counter in one smooth motion, slight weight shift, camera static, no cuts."
+        },
+        "center": {
+          "angle": "low three-quarter angle from her left side, camera slightly below eye level looking toward her and the open oven, warm inviting perspective",
+          "expression": "gentle focused expression, slight lean forward",
+          "action": "both hands carefully sliding the tray onto the oven rack, oven door open, warm interior light glowing on her face",
+          "motion_prompt": "Hands slide the tray smoothly onto the oven rack, brief pause to check alignment, camera static, no cuts."
+        },
+        "right": {
+          "angle": "eye-level front-facing angle, camera positioned directly in front of the closed oven, face and upper body clearly visible",
+          "expression": "satisfied composed expression, calm smile",
+          "action": "one hand closing the oven door gently, the other hand adjusting the oven timer dial",
+          "motion_prompt": "One hand swings the oven door shut with a gentle push, other hand turns the timer dial a few clicks, camera static, no cuts."
+        }
+      }
+    },
+    "scene_5": {
+      "act": "frame_tengah",
+      "description": "Waiting and watching the bread bake",
+      "panels": {
+        "left": {
+          "angle": "close-up angle at the oven's glass window level, camera focused on her face and the glowing oven window, face clearly visible",
+          "expression": "curious anticipating expression, leaning slightly to peek through the oven glass",
+          "action": "one hand resting lightly on the counter, the other hand near the oven light switch, bread visibly rising and browning inside through the glass",
+          "motion_prompt": "Slight forward lean toward the glass, eyes track the bread inside, hand hovers near the light switch, subtle head tilt, camera static, no cuts."
+        },
+        "center": {
+          "angle": "eye-level front-facing angle, camera positioned directly across the counter with oven beside her, face and upper body clearly visible",
+          "expression": "relaxed patient expression, gentle smile",
+          "action": "checking her phone or timer briefly while waiting, one hand resting on the counter near the oven, warm ambient oven glow lighting her side",
+          "motion_prompt": "Head tilts down briefly to glance at the timer then back up, calm relaxed posture, gentle idle sway, camera static, no cuts."
+        },
+        "right": {
+          "angle": "over-the-shoulder three-quarter angle from her right side, camera slightly behind and above, showing her profile and the oven",
+          "expression": "alert attentive expression, hearing the oven timer beep",
+          "action": "reaching one hand toward oven mitts on the counter, the other hand toward the oven handle",
+          "motion_prompt": "Head turns slightly toward the beeping timer, hand reaches for the mitts in one quick decisive motion, camera static, no cuts."
+        }
+      }
+    },
+    "scene_6": {
+      "act": "frame_tengah",
+      "description": "Pulling the golden baked bread out of the oven",
+      "panels": {
+        "left": {
+          "angle": "eye-level front-facing angle, camera positioned directly in front of the open oven, face and upper body clearly visible",
+          "expression": "delighted proud expression, warm bright smile",
+          "action": "both hands wearing oven mitts pulling the tray of golden-brown baked bread rolls out of the oven, steam gently rising",
+          "motion_prompt": "Mitted hands pull the tray out in one smooth steady motion, steam visibly rises and drifts upward, camera static, no cuts."
+        },
+        "center": {
+          "angle": "close-up macro shot angled slightly from above, camera focused tightly on hands and tray, face partially visible at top of frame",
+          "expression": "gentle satisfied concentration",
+          "action": "both hands carefully setting the hot tray of golden bread rolls onto a wire cooling rack on the counter, steam still visibly rising",
+          "motion_prompt": "Hands lower the hot tray carefully onto the cooling rack, steam continues rising and slowly dissipates, camera static, no cuts."
+        },
+        "right": {
+          "angle": "low three-quarter angle from her left side, camera slightly below eye level looking up toward her face and the cooling rack",
+          "expression": "warm proud smile, admiring the finished golden bread rolls",
+          "action": "both hands gently hovering just above the rolls without touching, letting them cool",
+          "motion_prompt": "Hands hover and drift slowly above the rolls, gentle head nod of approval, subtle steam still rising, camera static, no cuts."
+        }
+      }
+    },
+    "scene_7": {
+      "act": "frame_akhir",
+      "description": "Finishing touch: butter glaze and garnish",
+      "panels": {
+        "left": {
+          "angle": "close-up macro shot angled slightly from above, camera focused tightly on hands and bread, face partially visible at top of frame",
+          "expression": "gentle careful concentration",
+          "action": "one hand holding a small brush, lightly brushing melted butter over the cooled golden bread rolls, glossy sheen forming, the other hand steadying the cooling rack",
+          "motion_prompt": "Brush glides over each roll leaving a glossy sheen, moving roll to roll in a steady rhythm, camera static, no cuts."
+        },
+        "center": {
+          "angle": "eye-level front-facing angle, camera positioned directly across the counter, face and upper body clearly visible",
+          "expression": "tidy focused expression, gentle smile",
+          "action": "both hands carefully arranging the golden bread rolls onto a rustic wooden serving board, neat rows",
+          "motion_prompt": "Hands place each roll onto the board one at a time, adjusting spacing into neat rows, camera static, no cuts."
+        },
+        "right": {
+          "angle": "over-the-shoulder three-quarter angle from her right side, camera slightly behind and above, showing her profile and the board",
+          "expression": "satisfied warm expression, final touch",
+          "action": "both hands lightly dusting a bit of flour or sesame garnish over the arranged bread rolls",
+          "motion_prompt": "Fingers sprinkle garnish in a light scattering motion over the rolls, delicate falling particles, camera static, no cuts."
+        }
+      }
+    },
+    "scene_8": {
+      "act": "frame_akhir",
+      "description": "Presenting the finished bread board",
+      "panels": {
+        "left": {
+          "angle": "eye-level front-facing angle, camera positioned directly across the counter, face and upper body clearly visible",
+          "expression": "cheerful welcoming expression, bright smile",
+          "action": "both hands lifting the wooden board of bread rolls slightly toward the camera, presenting it",
+          "motion_prompt": "Board lifts gently toward the camera in a slow presenting motion, warm smile broadens, camera static, no cuts."
+        },
+        "center": {
+          "angle": "close-up macro shot angled slightly from above, camera focused tightly on hands and bread, face partially visible at top of frame",
+          "expression": "gentle proud expression",
+          "action": "one hand picking up a single bread roll to show its soft texture, gently pressing it to show softness, other hand steadying the board",
+          "motion_prompt": "Fingers gently press into the roll and release, showing it spring back softly, small repeated press, camera static, no cuts."
+        },
+        "right": {
+          "angle": "low three-quarter angle from her left side, camera slightly below eye level looking up toward her face and the board",
+          "expression": "warm inviting smile",
+          "action": "gesturing openly with one hand toward the bread rolls, other hand resting on the counter",
+          "motion_prompt": "Hand sweeps in an open inviting gesture toward the bread, warm sustained smile, camera static, no cuts."
+        }
+      }
+    },
+    "scene_9": {
+      "act": "frame_akhir",
+      "description": "Showcase and closing for the live stream",
+      "panels": {
+        "left": {
+          "angle": "eye-level front-facing angle, camera positioned directly across the counter, face and upper body clearly visible",
+          "expression": "joyful excited expression, wide warm smile",
+          "action": "both hands holding up one bread roll directly toward the camera, showcasing it closely",
+          "motion_prompt": "Roll lifts toward the camera and rotates slightly to show all sides, sustained bright smile, camera static, no cuts."
+        },
+        "center": {
+          "angle": "close-up macro shot angled slightly from above, camera focused tightly on hands tearing the bread, face partially visible at top of frame",
+          "expression": "delighted expression",
+          "action": "both hands gently tearing the bread roll in half, revealing soft fluffy interior with visible steam",
+          "motion_prompt": "Hands tear the roll apart in one smooth motion, steam visibly escapes from the soft interior, camera static, no cuts."
+        },
+        "right": {
+          "angle": "low three-quarter angle from her left side, camera slightly below eye level looking up toward her face and the bread",
+          "expression": "warm closing smile",
+          "action": "both hands placing the bread board neatly back on the counter, giving a final friendly wave-like gesture with one hand toward the camera",
+          "motion_prompt": "Board sets down gently, hand lifts into a soft friendly wave toward the camera, warm closing smile held, camera static, no cuts."
+        }
+      }
+    }
+  }
+}

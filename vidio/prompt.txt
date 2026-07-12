@@ -1,0 +1,192 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TikTok Live Baking Triptych Prompt Schema",
+  "type": "object",
+  "required": [
+    "anchor",
+    "video_defaults",
+    "scenes",
+    "global_rules"
+  ],
+  "properties": {
+    "anchor": {
+      "type": "object",
+      "description": "Locked identity/outfit/environment/lighting/framing/quality/negative shared by every scene and panel. Values here are const and must match prompt_data.json exactly.",
+      "required": [
+        "character",
+        "outfit",
+        "environment",
+        "lighting",
+        "framing",
+        "quality_tags",
+        "negative"
+      ],
+      "properties": {
+        "character": {
+          "type": "string",
+          "const": "young Indonesian woman, early 20s, Southeast Asian appearance, natural Indonesian features, oval face, straight black hair tied back neatly, warm brown eyes, soft calm smile, focused and gentle expression while working",
+          "minLength": 10
+        },
+        "outfit": {
+          "type": "string",
+          "const": "neat pastel-pink apron over a white polo shirt, sleeves neatly rolled",
+          "minLength": 10
+        },
+        "environment": {
+          "type": "string",
+          "const": "clean modern home bakery counter, warm wooden countertop, built-in oven and soft kitchen shelving with baking tools softly blurred in background, flour lightly dusted on the surface",
+          "minLength": 10
+        },
+        "lighting": {
+          "type": "string",
+          "const": "warm golden cinematic lighting, soft directional key light, gentle contrast, cozy homey atmosphere",
+          "minLength": 10
+        },
+        "framing": {
+          "type": "string",
+          "const": "vertical 9:16 portrait, TikTok live format, upper body shot, camera static, centered composition, subject sharp with background softly out of focus (shallow depth of field)",
+          "minLength": 10
+        },
+        "quality_tags": {
+          "type": "string",
+          "const": "photorealistic, 8k, sharp focus, professional photography, cinematic lighting, natural skin texture with visible pores, ultra-detailed hands, dough, and bread texture, authentic look, no text overlays, no watermark, clean frame",
+          "minLength": 10
+        },
+        "negative": {
+          "type": "string",
+          "const": "cartoon, anime, illustration, 3d render, plastic skin, blurry face, distorted hands, extra fingers, deformed limbs, ugly, bad anatomy, mutated, overexposed, grainy, low resolution, text, watermark, multiple people, western features, inconsistent outfit, inconsistent lighting, character changes between frames",
+          "minLength": 10
+        }
+      }
+    },
+    "video_defaults": {
+      "type": "object",
+      "description": "Locked Veo 3 generation defaults shared by every scene.",
+      "required": [
+        "model",
+        "aspect_ratio",
+        "resolution",
+        "fps",
+        "camera_motion",
+        "loop_style",
+        "audio",
+        "duration_seconds"
+      ],
+      "properties": {
+        "model": {
+          "type": "string",
+          "const": "veo-3",
+          "minLength": 1
+        },
+        "aspect_ratio": {
+          "type": "string",
+          "const": "9:16",
+          "minLength": 1
+        },
+        "resolution": {
+          "type": "string",
+          "const": "1080p",
+          "minLength": 1
+        },
+        "fps": {
+          "type": "integer",
+          "const": 24
+        },
+        "camera_motion": {
+          "type": "string",
+          "const": "static",
+          "minLength": 1
+        },
+        "loop_style": {
+          "type": "string",
+          "const": "seamless_idle_loop",
+          "minLength": 1
+        },
+        "audio": {
+          "type": "string",
+          "const": "ambient_kitchen_sound_only_no_dialogue",
+          "minLength": 1
+        },
+        "duration_seconds": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 15
+        }
+      }
+    },
+    "global_rules": {
+      "type": "string",
+      "const": "Keep panel boundaries fixed, no cross-panel motion bleed, no cross-panel lighting or outfit variation. Character, outfit, environment, and lighting must remain identical across all scenes to preserve continuity of the story.",
+      "minLength": 20
+    },
+    "scenes": {
+      "type": "object",
+      "description": "Keys must match pattern scene_<number> (scene_1, scene_2, ...). Each scene has panels.left/center/right.",
+      "patternProperties": {
+        "^scene_[0-9]+$": {
+          "type": "object",
+          "required": [
+            "panels"
+          ],
+          "properties": {
+            "act": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "panels": {
+              "type": "object",
+              "required": [
+                "left",
+                "center",
+                "right"
+              ],
+              "properties": {
+                "left": {
+                  "$ref": "#/definitions/panel"
+                },
+                "center": {
+                  "$ref": "#/definitions/panel"
+                },
+                "right": {
+                  "$ref": "#/definitions/panel"
+                }
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "definitions": {
+    "panel": {
+      "type": "object",
+      "required": [
+        "angle",
+        "expression",
+        "action",
+        "motion_prompt"
+      ],
+      "properties": {
+        "angle": {
+          "type": "string",
+          "minLength": 10
+        },
+        "expression": {
+          "type": "string",
+          "minLength": 5
+        },
+        "action": {
+          "type": "string",
+          "minLength": 10
+        },
+        "motion_prompt": {
+          "type": "string",
+          "minLength": 10
+        }
+      }
+    }
+  }
+}

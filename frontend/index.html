@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemini Automation</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="card">
+    <h2>Gemini Automation</h2>
+    <label>Mode</label>
+    <select id="mode">
+      <option value="image">Image</option>
+      <option value="video">Video</option>
+    </select>
+    <label>Account</label>
+    <input id="account" value="akun1">
+    <label>Scene</label>
+    <input id="scene" value="scene_1">
+    <label>Panel</label>
+    <input id="panel" value="center">
+    <label>Output</label>
+    <input id="output" placeholder="optional">
+    <button onclick="submitJob()">Run</button>
+    <div id="result">Waiting...</div>
+    <div id="preview"></div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
