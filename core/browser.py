@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import socket
 from pathlib import Path
 from typing import Any
@@ -27,13 +28,19 @@ def get_browser_context(playwright: Playwright, account_key: str) -> tuple[Brows
         return context, False
 
     print(f"[{account_key}] Browser belum terbuka, membuka baru di port {port}...")
-    context = playwright.chromium.launch_persistent_context(
-        str(user_data_dir),
-        headless=False,
-        channel="chrome",
-        args=[
+    launch_options: dict[str, Any] = {
+        "headless": False,
+        "args": [
             "--disable-blink-features=AutomationControlled",
             f"--remote-debugging-port={port}",
         ],
+    }
+    browser_channel = os.getenv("PLAYWRIGHT_BROWSER_CHANNEL")
+    if browser_channel:
+        launch_options["channel"] = browser_channel
+
+    context = playwright.chromium.launch_persistent_context(
+        str(user_data_dir),
+        **launch_options,
     )
     return context, True
