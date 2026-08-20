@@ -3,8 +3,10 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.middleware.gzip import GZipMiddleware
+from starlette.middleware.base import BaseHTTPMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -12,7 +14,19 @@ from core.config import DEFAULT_SETTINGS
 from core.jobs import JobStore, pipeline_runner
 from core.pipeline import GeminiPipeline
 
+class SecurityHeadersMiddleware(BaseHTTPMiddleware):
+    async def dispatch(self, request: Request, call_next):
+        response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        response.headers["X-Frame-Options"] = "SAMEORIGIN"
+        response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+        return response
+
+
 app = FastAPI(title="Gemini Automation API", version="2.0.0")
+app.add_middleware(GZipMiddleware, minimum_size=1000)
+app.add_middleware(SecurityHeadersMiddleware)
 pipeline = GeminiPipeline(settings=DEFAULT_SETTINGS)
 jobs = JobStore(pipeline_runner(pipeline), DEFAULT_SETTINGS)
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -44,6 +58,14 @@ def create_job(request: JobRequest) -> dict:
         raise HTTPException(status_code=422, detail="Panel must be left, center, or right")
     if request.account not in DEFAULT_SETTINGS.accounts:
         raise HTTPException(status_code=422, detail=f"Unknown account: {request.account}")
+    if request.output:
+        output_path = Path(request.output).expanduser()
+        if not output_path.is_absolute():
+            output_path = DEFAULT_SETTINGS.root_dir / output_path
+        output_path = output_path.resolve()
+        if DEFAULT_SETTINGS.root_dir not in output_path.parents:
+            raise HTTPException(status_code=422, detail="Output must stay inside the project directory")
+        request.output = str(output_path)
     return {"job": jobs.create(request.mode, request.account, request.scene, request.panel, request.output).to_dict()}
 
 
